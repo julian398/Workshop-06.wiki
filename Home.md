@@ -1,6 +1,6 @@
 # Workshop 6
 ## Problem Solution
-The objective given in this workshop was the implementation of a 2-layer controller in a master-slave configuration that uses the I2C communication protocol. Using two microcontrollers, one acting as the master and the other as the slave.
+The objective given in this workshop was the implementation of a 2-layer controller in a master-slave configuration that uses the I2C communication protocol. Where the slave periodically sends temperature data, to the master, who triggers a led actuator if the temperate is above a specific value.
 
 The diagram that represents the gereal process of the system is exposed as follow:
 ### Activity diagram
