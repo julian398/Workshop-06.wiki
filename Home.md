@@ -1,0 +1,74 @@
+# Workshop 6
+## Activity diagram
+<img src="https://user-images.githubusercontent.com/32415893/236343686-7caadace-10e8-422b-b86f-45f8e56bcf40.svg">
+
+## Code documentation
+
+Slave code:
+```c
+#include <Wire.h>
+
+int sensorPin = A0;  // Input pin for the sensor
+int digitalValue = 0;// Variable to store sensor value
+
+void setup() {
+  Serial.begin(9600);
+  Wire.begin(2);
+}
+
+void loop() {
+  digitalValue = analogRead(sensorPin);// Read sensor value
+  Serial.print("digital value = ");
+  Serial.println(digitalValue);
+  Wire.beginTransmission(1);// Transmit to Master
+  Wire.write(digitalValue); // Tramsmits value
+  Wire.endTransmission();    // Stop transmitting
+  delay(1000);
+}
+```
+
+We start the code by including the library necessary to make the I2C connection known as `wire`, then we create two variables, one stores the pin that the sensor is connected to and the other is a variable to save the value sent by the sensor.
+
+We start the serial connection to check the values are being received by the Arduino and begin the I2C connection by assigning the channel 2 for this Arduino.
+
+The first line in the loop reads the value from the given pin, in this case the one connected to the sensor, and it's saved on the variable we created earlier, next the value is displayed on the console to verify it is being received.
+
+Then the write transmission is started pointed to channel 1 which in this case refers to the master, the value is written and the transmission is stopped. This is done every second.
+
+___
+
+Master Code:
+```c
+#include <Wire.h> 
+
+int LED = 13;
+int ReceivedDgitalValue = 0;
+void setup() {
+  Serial.begin(9600);
+  pinMode (LED, OUTPUT);
+  Wire.begin(1);//Sets device as master and starts the I2C Bus
+  Wire.onReceive(receiveEvent);
+}
+
+void receiveEvent(int bytes) {
+  ReceivedDgitalValue = Wire.read(); // read one character from the I2C
+}
+
+void loop() {
+  Serial.print("digital value = ");
+  Serial.println(ReceivedDgitalValue);
+  if (ReceivedDgitalValue >= 166) {
+    digitalWrite(LED, HIGH);
+  }else{
+    digitalWrite(LED, LOW);
+  }
+}
+```
+
+We start the code by including the library necessary to make the I2C connection known as `wire`, then we create two variables one for the LED we will use if the temperature is above the given threshold and the other to receive the sensor value given by the slave.
+
+First we begin the serial connection to make sure the value we get from the slave it's the same it has saved by printing it, we set the pin where the LED is as an output since that's what is going to be used for, give the master the channel 1 and set it to run `receiveEvent` whenever a transmission is sent on that channel.
+
+The `receiveEvent` function simply reads and saves the value that the slave sends into the variable we created earlier.
+
+In the loop we start by printing the value we have saved in the `ReceivedDgitalValue` variable and after doing so we check if it is greater or equal than 166 which is the value equivalent to 31°c, if this is true the LED lights on, otherwise it is set to off
