@@ -4,7 +4,7 @@ The objective given in this workshop was the implementation of a 2-layer control
 
 The diagram that represents the gereal process of the system is exposed as follow:
 ### Activity diagram
-<img src="https://user-images.githubusercontent.com/32415893/236343686-7caadace-10e8-422b-b86f-45f8e56bcf40.svg">
+<img src="https://user-images.githubusercontent.com/32415893/236652968-c9c5a171-e3cd-4348-a8cd-b2dd820e0c96.svg">
 
 To begin the solution, the temperature sensor (TMP36) needs to be connected to the slave microcontroller, and the programming should be done to enable the sensor to read the temperature periodically. Then, the temperature data will be sent to the master microcontroller using the I2C communication protocol. The process that takes place is shown:
 
