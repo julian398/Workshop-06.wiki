@@ -80,6 +80,8 @@ In the loop we start by printing the value we have saved in the `ReceivedDgitalV
 
 ## Arduino test and real hardware setup
 
+Finally, to carry out the physical assembly, a simulation was designed using the Tinkercad tool to ensure that everything would function correctly before making any physical connections. Once this task was completed, the physical connection of both Arduinos was performed. Two laptops equipped with the "Arduino IDE" software were used, along with the provided code. It was ensured that the temperature sensor (TMP36) operated properly, followed by the configuration of the Wi-Fi module (ESP8266). Finally, the connection to the Thingspeak platform was established, which would display the corresponding alerts based on the specified temperature threshold. The entire process is documented in the following video.
+
 [![Video Workship 6](https://img.youtube.com/vi/XWXzCgKC-dE/0.jpg)](https://www.youtube.com/watch?v=XWXzCgKC-dE)
 
 ## References
