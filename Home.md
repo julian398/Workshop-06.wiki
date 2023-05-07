@@ -77,3 +77,15 @@ First we begin the serial connection to make sure the value we get from the slav
 The `receiveEvent` function simply reads and saves the value that the slave sends into the variable we created earlier.
 
 In the loop we start by printing the value we have saved in the `ReceivedDgitalValue` variable and after doing so we check if it is greater or equal than 166 which is the value equivalent to 31°c, if this is true the LED lights on, otherwise it is set to off
+
+## Arduino test and real hardware setup
+
+[![Video Workship 6](https://img.youtube.com/vi/XWXzCgKC-dE/0.jpg)](https://www.youtube.com/watch?v=XWXzCgKC-dE)
+
+## References
+
+Arduino with ThinkSpeak | Monitoring IoT data over ThingSpeak | ThingSpeak with esp8266 | 2022. (n.d.). Www.youtube.com. Retrieved May 7, 2023, from https://www.youtube.com/watch?v=764bRMvGZR4
+
+Instructables. (2009, November 15). I2C Between Arduinos. Instructables; Instructables. https://www.instructables.com/I2C-between-Arduinos/
+
+Arduino. (2019). Arduino Reference. Arduino.cc. https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/
